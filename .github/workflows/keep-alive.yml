@@ -2,8 +2,8 @@ name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: "0 8 * * *"   # every day at 08:00 UTC
-  workflow_dispatch:       # lets you run it manually to test
+    - cron: "0 8 * * *"
+  workflow_dispatch:
 
 jobs:
   ping:
@@ -13,9 +13,9 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-run: |
-  curl -sS -w "\nHTTP %{http_code}\n" -X POST "$SUPABASE_URL/rest/v1/keep_alive?on_conflict=id" \
-    -H "apikey: $SUPABASE_ANON_KEY" \
-    -H "Content-Type: application/json" \
-    -H "Prefer: resolution=merge-duplicates" \
-    -d "{\"id\":1,\"last_ping\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}"
+        run: |
+          curl -sS -w "\nHTTP %{http_code}\n" -X POST "$SUPABASE_URL/rest/v1/keep_alive?on_conflict=id" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: resolution=merge-duplicates" \
+            -d "{\"id\":1,\"last_ping\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}"
